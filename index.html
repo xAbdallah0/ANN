@@ -105,6 +105,14 @@ body.static h2::after{transform:scaleX(1)}
 #notes-drawer h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--cy);margin-bottom:6px}
 #notes-ar{font-family:'Cairo',sans-serif;direction:rtl;font-size:17px;line-height:1.85;color:#e8eef8}
 #notes-en{font-size:13.5px;line-height:1.55;color:#94a3b8;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;flex:1;min-height:0;margin:20px 0 10px;align-content:center}
+.team-card{display:flex;align-items:center;gap:16px;min-height:78px;padding:14px 20px;border:1px solid rgba(56,189,248,.24);border-radius:15px;background:linear-gradient(110deg,rgba(18,28,48,.92),rgba(30,41,70,.72));box-shadow:0 8px 24px rgba(0,0,0,.25);direction:rtl}
+.team-card:nth-child(3n+2){border-color:rgba(129,140,248,.32)}
+.team-card:nth-child(3n){border-color:rgba(52,211,153,.28)}
+.team-num{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-size:18px;font-weight:800}
+.team-name{font-family:'Cairo',sans-serif;font-size:23px;font-weight:700;color:#f1f5fb;line-height:1.45}
+.team-foot{font-family:'Cairo',sans-serif;direction:rtl;text-align:center;color:#93c5fd;font-size:16px;font-weight:600;margin-top:auto;padding:8px}
 </style></head><body>
 <div id="progress-bar"></div><canvas id="bg-canvas"></canvas><div id="spotlight"></div>
 <div id="viewport"><div id="stage"><div id="aur"><i></i><i></i><i></i></div><div id="grid"></div>
@@ -359,9 +367,24 @@ body.static h2::after{transform:scaleX(1)}
 <div class="card a" style="--d:3;display:flex;gap:18px;align-items:center;padding:14px 20px"><div class="hid-c" style="font-size:44px;font-weight:800;line-height:1;flex:none">2</div><div><h3>Flexible wiring</h3><p>One-to-one, many-to-one, many-to-many and one-to-many, plus bidirectional RNNs that also see the future.</p></div></div>
 <div class="card a" style="--d:4;display:flex;gap:18px;align-items:center;padding:14px 20px"><div class="out-c" style="font-size:44px;font-weight:800;line-height:1;flex:none">3</div><div><h3>Gates fix forgetting</h3><p>Simple RNNs suffer from vanishing gradients. LSTM (cell state) and GRU (update gate) learn long-term dependencies.</p></div></div></div>
 <div style="position:absolute;left:72px;bottom:44px"><div class="a" style="--d:6;font-size:36px;font-weight:800">Thank you</div><div class="a" style="--d:7;font-family:Cairo,sans-serif;font-size:22px;margin-top:6px;color:#9fb1cc;direction:rtl;text-align:left">شكراً، أي أسئلة؟</div><div class="a" style="--d:8;margin-top:12px;font-size:13px;color:#5d7094">Figures and examples after the Machine Learning lecture by Prof. Dr. J. Maucher (HdM Stuttgart)</div></div></section>
+
+<section class="slide" data-notes="أعضاء الفريق المشاركون في إعداد هذا العرض." data-en="The team members who contributed to this presentation.">
+ <div class="hd"><span class="badge">TEAM &bull; MEMBERS</span><span class="sn"></span></div>
+ <h2 style="font-family:'Cairo',sans-serif">أعضاء الفريق</h2>
+ <div class="team-grid">
+   <div class="team-card a" style="--d:2"><span class="team-num">02</span><span class="team-name">محمد علاء عبد الرحيم</span></div>
+  <div class="team-card a" style="--d:1"><span class="team-num">01</span><span class="team-name">عبدالله عبدالعاطي محمد</span></div>
+  <div class="team-card a" style="--d:4"><span class="team-num">04</span><span class="team-name">زينب عبداللاهي فؤاد</span></div>
+  <div class="team-card a" style="--d:3"><span class="team-num">03</span><span class="team-name">سمية عصام الدين</span></div>
+  <div class="team-card a" style="--d:6"><span class="team-num">06</span><span class="team-name">شيماء محمد عوض</span></div>
+  <div class="team-card a" style="--d:5"><span class="team-num">05</span><span class="team-name">بسمه عادل حسن</span></div>
+  <div class="team-card a" style="--d:7"><span class="team-num">07</span><span class="team-name">رويدا عماد عبدالفتاح</span></div>
+ </div>
+ <div class="team-foot a" style="--d:8">Thank You for Your Attention</div>
+</section>
 </div></div>
 <div id="notes-drawer"><h4>Speaker notes</h4><p id="notes-ar"></p><p id="notes-en"></p></div>
-<div id="hud"><button id="prev-btn">&larr; Prev</button><div id="dots"></div><span id="slide-counter">1 / 22</span><button id="next-btn">Next &rarr;</button><button id="notes-btn">Notes (N)</button><button id="fs-btn">Fullscreen</button></div>
+<div id="hud"><button id="prev-btn">&larr; Prev</button><div id="dots"></div><span id="slide-counter">1 / 23</span><button id="next-btn">Next &rarr;</button><button id="notes-btn">Notes (N)</button><button id="fs-btn">Fullscreen</button></div>
 <script>(function(){
 const Q=new URLSearchParams(location.search);
 if(Q.has('static')||Q.has('shot'))document.body.classList.add('static');if(Q.has('shot'))document.getElementById('hud').style.display='none';
