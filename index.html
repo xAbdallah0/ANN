@@ -327,6 +327,7 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.2s!important}
   .scanline{display:none}
 }
+.who{font-family:var(--fm);font-size:12px;color:var(--cyan);max-width:60vw}
 </style>
 </head>
 <body>
@@ -344,7 +345,7 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </header>
 <footer class="hud bot">
-  <div class="hint">← → navigate · O overview · F fullscreen · ? help</div>
+  <div class="who" id="who" aria-live="polite"></div>
   <div class="ctrls">
     <button class="btn" id="btnPrev" aria-label="Previous scene">‹ <span class="txt">Prev</span></button>
     <div class="counter" id="counter" aria-live="polite"><b>01</b> / 24</div>
@@ -355,8 +356,7 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
 
 <main id="deck">
 
-<!-- ===== 01 OPENING ===== -->
-<section class="scene" data-title="Opening" data-mode="calm">
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="0" data-title="Opening" data-mode="calm">
   <div class="wrap hero">
     <div class="boot rv" id="boot"></div>
     <h1 class="rv">Network Intrusion Detection<br>Using <span class="grad">Artificial Neural Networks</span></h1>
@@ -367,17 +367,20 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
     <div class="team rv">
       <div class="glass"><div class="lbl">Team</div><div class="val" contenteditable="true" spellcheck="false" data-cfg="team">NeuroX</div></div>
       <div class="glass"><div class="lbl">University</div><div class="val" contenteditable="true" spellcheck="false" data-cfg="university">[University Name]</div></div>
-      <div class="glass"><div class="lbl">Team Members</div><div class="val" contenteditable="true" spellcheck="false" data-cfg="members">[Member 1] · [Member 2] · [Member 3]</div></div>
     </div>
     <p class="muted rv" style="margin-top:1.6em;font-size:.72em">Press <kbd>→</kbd> or <kbd>Space</kbd> to begin · Team fields are editable (click to type, saved in this browser)</p>
   </div>
 </section>
 
-<!-- ===== 02 PROBLEM ===== -->
-<section class="scene" data-title="The Cybersecurity Problem" data-mode="attack">
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="100" data-title="Our Team" data-mode="calm">
+<div class="wrap"><div class="kicker rv">02 · Team</div><h2 class="rv">12 presenters, one notebook</h2>
+<div class="grid g4" style="gap:.7em"><div class="glass card rv"><div class="mono c">Presenter 1 · Cell 1 – 2</div><h3 contenteditable="true" spellcheck="false" data-cfg="m1">Member 1</h3><p>Introduction, imports and data upload</p></div><div class="glass card rv"><div class="mono c">Presenter 2 · Cell 3 – 4</div><h3 contenteditable="true" spellcheck="false" data-cfg="m2">Member 2</h3><p>Loading data and binary labels</p></div><div class="glass card rv"><div class="mono c">Presenter 3 · Cell 5</div><h3 contenteditable="true" spellcheck="false" data-cfg="m3">Member 3</h3><p>Attack-family holdout split</p></div><div class="glass card rv"><div class="mono c">Presenter 4 · Cell 6</div><h3 contenteditable="true" spellcheck="false" data-cfg="m4">Member 4</h3><p>Preprocessing</p></div><div class="glass card rv"><div class="mono c">Presenter 5 · Cell 7</div><h3 contenteditable="true" spellcheck="false" data-cfg="m5">Member 5</h3><p>ANN design</p></div><div class="glass card rv"><div class="mono c">Presenter 6 · Cell 8</div><h3 contenteditable="true" spellcheck="false" data-cfg="m6">Member 6</h3><p>Training the four models</p></div><div class="glass card rv"><div class="mono c">Presenter 7 · Cell 9</div><h3 contenteditable="true" spellcheck="false" data-cfg="m7">Member 7</h3><p>Model and threshold selection</p></div><div class="glass card rv"><div class="mono c">Presenter 8 · Cell 10</div><h3 contenteditable="true" spellcheck="false" data-cfg="m8">Member 8</h3><p>Final evaluation</p></div><div class="glass card rv"><div class="mono c">Presenter 9 · Cell 11</div><h3 contenteditable="true" spellcheck="false" data-cfg="m9">Member 9</h3><p>Confusion matrix, seen vs unseen</p></div><div class="glass card rv"><div class="mono c">Presenter 10 · Cell 12</div><h3 contenteditable="true" spellcheck="false" data-cfg="m10">Member 10</h3><p>Training curves</p></div><div class="glass card rv"><div class="mono c">Presenter 11 · Cell 13</div><h3 contenteditable="true" spellcheck="false" data-cfg="m11">Member 11</h3><p>Generalization gaps</p></div><div class="glass card rv"><div class="mono c">Presenter 12 · Cell 15</div><h3 contenteditable="true" spellcheck="false" data-cfg="m12">Member 12</h3><p>Final summary and conclusion</p></div></div><p class="note cy rv">Click a name to type it. It appears on that presenter’s slides and is saved in this browser.</p>
+</div></section>
+
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="1" data-title="The Cybersecurity Problem" data-mode="attack">
   <div class="wrap split">
     <div>
-      <div class="kicker rv">02 · The Problem</div>
+      <div class="kicker rv">03 · The Problem</div>
       <h2 class="rv">Malicious traffic hides inside <span class="r">normal traffic</span></h2>
       <ul class="clean rv">
         <li>Networks carry a huge, continuous volume of connections — far too many for analysts to inspect by hand.</li>
@@ -398,10 +401,9 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </section>
 
-<!-- ===== 03 WHAT IS NIDS ===== -->
-<section class="scene" data-title="What Is Network Intrusion Detection?" data-mode="calm">
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="2" data-title="What Is Network Intrusion Detection?" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">03 · Concepts</div>
+    <div class="kicker rv">04 · Concepts</div>
     <h2 class="rv">What is a <span class="grad">Network Intrusion Detection System</span>?</h2>
     <div class="glass ids rv">
       <div class="node"><div class="disc">🌐</div><div class="t">Internet</div></div><div class="wire red"></div>
@@ -420,10 +422,9 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </section>
 
-<!-- ===== 04 OBJECTIVES ===== -->
-<section class="scene" data-title="Project Objectives" data-mode="neural">
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="3" data-title="Project Objectives" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">04 · Objectives</div>
+    <div class="kicker rv">05 · Objectives</div>
     <h2 class="rv">What the project set out to do</h2>
     <div class="grid g3">
       <div class="glass card rv"><div class="ico">📊</div><h3>Analyze traffic records</h3><p>Load and check the official NSL-KDD train and test files (41 features per connection).</p></div>
@@ -436,10 +437,39 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </section>
 
-<!-- ===== 05 DATASET ===== -->
-<section class="scene" data-title="Dataset: NSL-KDD" data-mode="calm">
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="21" data-title="Technologies and Libraries" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">05 · Dataset</div>
+    <div class="kicker rv">06 · Stack</div>
+    <h2 class="rv">Technologies actually used</h2>
+    <div class="grid g3" style="grid-template-columns:repeat(5,minmax(0,1fr))" id="techGrid">
+      <div class="glass tech rv"><div class="logo c">Python</div><p>Programming language for the whole pipeline</p></div>
+      <div class="glass tech rv"><div class="logo a">Google Colab</div><p>Cloud notebook runtime (CPU run: no GPU detected)</p></div>
+      <div class="glass tech rv"><div class="logo a">TensorFlow 2.21</div><p>Deep-learning engine and seeding</p></div>
+      <div class="glass tech rv"><div class="logo r">Keras</div><p>Sequential model, layers, callbacks, L2</p></div>
+      <div class="glass tech rv"><div class="logo c">NumPy</div><p>Arrays, log1p, masks, concatenation</p></div>
+      <div class="glass tech rv"><div class="logo p">Pandas</div><p>Loading the TXT files and DataFrame operations</p></div>
+      <div class="glass tech rv"><div class="logo a">scikit-learn</div><p>GroupShuffleSplit, scaler, encoder, metrics</p></div>
+      <div class="glass tech rv"><div class="logo c">Matplotlib</div><p>Training and validation curves</p></div>
+      <div class="glass tech rv"><div class="logo p">Seaborn</div><p>Confusion-matrix heatmap</p></div>
+      <div class="glass tech rv"><div class="logo g">Jupyter</div><p>.ipynb notebook format</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-p="1" data-cells="1 – 2" class="scene" data-orig="101" data-title="Uploading the Dataset" data-mode="calm">
+<div class="wrap"><div class="kicker rv">07 · Cell 2 · Data Upload</div><h2 class="rv">Bringing the two files into Colab</h2>
+<div class="glass codebox rv">uploaded = files.upload()
+
+required_files = [<span class="s">"KDDTrain+.txt"</span>, <span class="s">"KDDTest+.txt"</span>]
+missing_files = [f <span class="k">for</span> f <span class="k">in</span> required_files <span class="k">if not</span> os.path.exists(f)]
+<span class="k">if</span> missing_files:
+    <span class="k">raise</span> FileNotFoundError(...)</div>
+<ul class="clean rv" style="margin-top:1em"><li><code>files.upload()</code> opens a picker to send both files from the computer to Colab.</li><li>The cell stops with a clear error if either file is missing.</li><li>Notebook output: <b class="g">Both dataset files are ready!</b></li></ul>
+</div></section>
+
+<section data-p="2" data-cells="3 – 4" class="scene" data-orig="4" data-title="Dataset: NSL-KDD" data-mode="calm">
+  <div class="wrap">
+    <div class="kicker rv">08 · Dataset</div>
     <h2 class="rv">NSL-KDD: the official files</h2>
     <div class="grid g4">
       <div class="glass stat rv"><div class="num c" data-count="125973">0</div><div class="lbl">Training records · KDDTrain+.txt</div></div>
@@ -469,10 +499,9 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </section>
 
-<!-- ===== 06 FEATURES ===== -->
-<section class="scene" data-title="Understanding Dataset Features" data-mode="calm">
+<section data-p="2" data-cells="3 – 4" class="scene" data-orig="5" data-title="Understanding Dataset Features" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">06 · Features</div>
+    <div class="kicker rv">09 · Features</div>
     <h2 class="rv">41 features describe each connection</h2>
     <div class="grid g4">
       <div class="glass card rv"><div class="ico">🔌</div><h3>Basic connection</h3><p>What the connection was and how much data it moved.</p>
@@ -493,10 +522,9 @@ h2 .tag{font-size:.26em;letter-spacing:.14em;vertical-align:middle}
   </div>
 </section>
 
-<!-- ===== 07 BINARY ===== -->
-<section class="scene" data-title="Binary Classification" data-mode="neural">
+<section data-p="2" data-cells="3 – 4" class="scene" data-orig="6" data-title="Binary Classification" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">07 · Task Definition</div>
+    <div class="kicker rv">10 · Task Definition</div>
     <h2 class="rv">From 23 labels to one question: <span class="grad">Is this an attack?</span></h2>
     <div class="flow rv">
       <div class="glass fbox"><div class="mono muted" style="font-size:.7em">INPUT</div><div class="big">Network record</div><div class="mono muted" style="font-size:.7em">41 features</div></div>
@@ -523,10 +551,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 08 SPLIT ===== -->
-<section class="scene" data-title="Data Splitting Strategy" data-mode="calm">
+<section data-p="3" data-cells="5" class="scene" data-orig="7" data-title="Data Splitting Strategy" data-mode="calm">
   <div class="wrap dense">
-    <div class="kicker rv">08 · Methodology Core</div>
+    <div class="kicker rv">11 · Methodology Core</div>
     <h2 class="rv">Attack-family holdout validation</h2>
     <div class="splitflow">
       <div class="glass srcbox rv">
@@ -554,10 +581,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 09 PREPROCESSING ===== -->
-<section class="scene" data-title="Data Preprocessing" data-mode="neural">
+<section data-p="4" data-cells="6" class="scene" data-orig="8" data-title="Data Preprocessing" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">09 · Preprocessing</div>
+    <div class="kicker rv">12 · Preprocessing</div>
     <h2 class="rv">From raw records to a 122-dimensional vector</h2>
     <div class="steps rv">
       <div class="glass step"><b>Numeric</b>38 columns identified</div>
@@ -583,10 +609,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 10 LEAKAGE ===== -->
-<section class="scene" data-title="Preventing Data Leakage" data-mode="attack">
+<section data-p="4" data-cells="6" class="scene" data-orig="9" data-title="Preventing Data Leakage" data-mode="attack">
   <div class="wrap">
-    <div class="kicker rv">10 · Scientific Integrity</div>
+    <div class="kicker rv">13 · Scientific Integrity</div>
     <h2 class="rv">Preventing <span class="r">data leakage</span></h2>
     <div class="vs">
       <div class="glass card rv" style="border-color:rgba(244,63,94,.5)">
@@ -605,10 +630,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 11 ANN ARCHITECTURE ===== -->
-<section class="scene" data-title="Artificial Neural Network Architecture" data-mode="neural">
+<section data-p="5" data-cells="7" class="scene" data-orig="10" data-title="Artificial Neural Network Architecture" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">11 · Architecture</div>
+    <div class="kicker rv">14 · Architecture</div>
     <h2 class="rv">Inside the selected network: <span class="grad">ANN_256_128</span></h2>
     <div class="glass rv" style="padding:.6em"><canvas id="nnCanvas"></canvas></div>
     <div class="legend">
@@ -620,32 +644,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 12 CANDIDATES ===== -->
-<section class="scene" data-title="Candidate ANN Architectures" data-mode="neural">
+<section data-p="5" data-cells="7" class="scene" data-orig="12" data-title="Regularization Techniques" data-mode="neural">
   <div class="wrap">
-    <div class="kicker rv">12 · Model Comparison</div>
-    <h2 class="rv">Four candidate architectures</h2>
-    <div class="grid g4" id="archCards"></div>
-    <div class="split" style="margin-top:1.1em;align-items:start">
-      <div class="glass card rv"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4em"><h3 style="margin:0">Validation @ threshold 0.5</h3><span class="tag val">Validation</span></div>
-        <table class="data" id="archTable"></table></div>
-      <div class="rv">
-        <ul class="clean">
-          <li>At threshold 0.5, <b>ANN_128_64</b> had the best F1 (0.7788).</li>
-          <li><b>ANN_256_128</b> had the best AUC (0.9613), meaning it ranked attacks above normal traffic most reliably.</li>
-          <li>After threshold tuning on validation, ANN_256_128 reached the best F1 overall (85.72%) and was <b>selected</b>.</li>
-          <li>The deepest model (256-128-64) did <b>not</b> win: adding capacity did not improve generalization to unseen families.</li>
-        </ul>
-        <p class="note">Parameter counts are calculated from the layer sizes (Dense + BatchNorm). The notebook does not print them.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 13 REGULARIZATION ===== -->
-<section class="scene" data-title="Regularization Techniques" data-mode="neural">
-  <div class="wrap">
-    <div class="kicker rv">13 · Fighting Overfitting</div>
+    <div class="kicker rv">15 · Fighting Overfitting</div>
     <h2 class="rv">Five layers of regularization</h2>
     <div class="grid g3" style="grid-template-columns:repeat(5,minmax(0,1fr))" id="regGrid">
       <div class="glass reg rv"><div class="vis"><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i></div><h3 class="c">Dropout 0.35</h3><p class="muted" style="font-size:.8em">Randomly switches off 35% of neurons at each training step, so the network cannot depend on any single neuron.</p></div>
@@ -658,11 +659,10 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 14 TRAINING ===== -->
-<section class="scene" data-title="Model Training" data-mode="neural">
+<section data-p="6" data-cells="8" class="scene" data-orig="13" data-title="Model Training" data-mode="neural">
   <div class="wrap split" style="align-items:start">
     <div>
-      <div class="kicker rv">14 · Training</div>
+      <div class="kicker rv">16 · Training</div>
       <h2 class="rv">Training configuration</h2>
       <div class="cfg rv">
         <div class="glass"><div class="k">Optimizer</div><div class="v">Adam</div></div>
@@ -693,11 +693,31 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 15 THRESHOLD ===== -->
-<section class="scene" data-title="Model Selection and Threshold Tuning" data-mode="calm">
+<section data-p="6" data-cells="8" class="scene" data-orig="11" data-title="Candidate ANN Architectures" data-mode="neural">
+  <div class="wrap">
+    <div class="kicker rv">17 · Model Comparison</div>
+    <h2 class="rv">Four candidate architectures</h2>
+    <div class="grid g4" id="archCards"></div>
+    <div class="split" style="margin-top:1.1em;align-items:start">
+      <div class="glass card rv"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4em"><h3 style="margin:0">Validation @ threshold 0.5</h3><span class="tag val">Validation</span></div>
+        <table class="data" id="archTable"></table></div>
+      <div class="rv">
+        <ul class="clean">
+          <li>At threshold 0.5, <b>ANN_128_64</b> had the best F1 (0.7788).</li>
+          <li><b>ANN_256_128</b> had the best AUC (0.9613), meaning it ranked attacks above normal traffic most reliably.</li>
+          <li>After threshold tuning on validation, ANN_256_128 reached the best F1 overall (85.72%) and was <b>selected</b>.</li>
+          <li>The deepest model (256-128-64) did <b>not</b> win: adding capacity did not improve generalization to unseen families.</li>
+        </ul>
+        <p class="note">Parameter counts are calculated from the layer sizes (Dense + BatchNorm). The notebook does not print them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-p="7" data-cells="9" class="scene" data-orig="14" data-title="Model Selection and Threshold Tuning" data-mode="calm">
   <div class="wrap split dense" style="align-items:start">
     <div>
-      <div class="kicker rv">15 · Decision Threshold</div>
+      <div class="kicker rv">18 · Decision Threshold</div>
       <h2 class="rv">Choosing the threshold on <span class="p">validation only</span></h2>
       <div class="glass card rv">
         <ol style="padding-left:1.2em;line-height:1.7;font-size:.9em">
@@ -732,10 +752,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 16 METRICS ===== -->
-<section class="scene" data-title="Evaluation Metrics" data-mode="calm">
+<section data-p="8" data-cells="10" class="scene" data-orig="15" data-title="Evaluation Metrics" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">16 · Metrics</div>
+    <div class="kicker rv">19 · Metrics</div>
     <h2 class="rv">How performance is measured</h2>
     <div class="grid g4" style="grid-template-columns:repeat(5,minmax(0,1fr))" id="metricGrid">
       <div class="glass card rv"><h3>Accuracy</h3><div class="formula"><span class="frac"><span>TP + TN</span><span>All</span></span></div><p>Share of all decisions that were correct. Can be misleading when classes are imbalanced.</p></div>
@@ -748,31 +767,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 17 CONFUSION ===== -->
-<section class="scene" data-title="Confusion Matrix" data-mode="attack">
+<section data-p="8" data-cells="10" class="scene" data-orig="17" data-title="Official Test Results" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">17 · Confusion Matrix</div>
-    <h2 class="rv">Official test confusion matrix <span class="tag test" style="vertical-align:middle">Official test · 22,544</span></h2>
-    <div class="cm-wrap">
-      <div class="cm rv">
-        <div></div><div class="ax">Predicted<br>Normal</div><div class="ax">Predicted<br>Attack</div>
-        <div class="ax" style="writing-mode:vertical-rl;transform:rotate(180deg)">Actual Normal</div>
-        <div class="cell tn" data-k="tn"><div class="v" data-count="8910">0</div><div class="t">TRUE NEGATIVE</div></div>
-        <div class="cell fp" data-k="fp"><div class="v" data-count="801">0</div><div class="t">FALSE POSITIVE</div></div>
-        <div class="ax" style="writing-mode:vertical-rl;transform:rotate(180deg)">Actual Attack</div>
-        <div class="cell fn" data-k="fn"><div class="v" data-count="2631">0</div><div class="t">FALSE NEGATIVE</div></div>
-        <div class="cell tp" data-k="tp"><div class="v" data-count="10202">0</div><div class="t">TRUE POSITIVE</div></div>
-      </div>
-      <div class="glass card rv" id="cmExplain"></div>
-    </div>
-    <p class="muted rv" style="font-size:.72em;margin-top:.8em">Hover over or tap a cell. Threshold = 0.040 · rows = actual · columns = predicted · from notebook CELL 11.</p>
-  </div>
-</section>
-
-<!-- ===== 18 TEST RESULTS ===== -->
-<section class="scene" data-title="Official Test Results" data-mode="calm">
-  <div class="wrap">
-    <div class="kicker rv">18 · Final Results</div>
+    <div class="kicker rv">20 · Final Results</div>
     <h2 class="rv">Official test performance <span class="tag test" style="vertical-align:middle">KDDTest+ · untouched until now</span></h2>
     <div class="grid g4">
       <div class="glass stat rv"><div class="num c" data-count="84.7764" data-dec="2" data-suf="%">0</div><div class="lbl">Accuracy</div></div>
@@ -803,11 +800,30 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 19 SEEN vs UNSEEN ===== -->
-<section class="scene" data-title="Seen vs. Unseen Attack Families" data-mode="attack">
+<section data-p="9" data-cells="11" class="scene" data-orig="16" data-title="Confusion Matrix" data-mode="attack">
+  <div class="wrap">
+    <div class="kicker rv">21 · Confusion Matrix</div>
+    <h2 class="rv">Official test confusion matrix <span class="tag test" style="vertical-align:middle">Official test · 22,544</span></h2>
+    <div class="cm-wrap">
+      <div class="cm rv">
+        <div></div><div class="ax">Predicted<br>Normal</div><div class="ax">Predicted<br>Attack</div>
+        <div class="ax" style="writing-mode:vertical-rl;transform:rotate(180deg)">Actual Normal</div>
+        <div class="cell tn" data-k="tn"><div class="v" data-count="8910">0</div><div class="t">TRUE NEGATIVE</div></div>
+        <div class="cell fp" data-k="fp"><div class="v" data-count="801">0</div><div class="t">FALSE POSITIVE</div></div>
+        <div class="ax" style="writing-mode:vertical-rl;transform:rotate(180deg)">Actual Attack</div>
+        <div class="cell fn" data-k="fn"><div class="v" data-count="2631">0</div><div class="t">FALSE NEGATIVE</div></div>
+        <div class="cell tp" data-k="tp"><div class="v" data-count="10202">0</div><div class="t">TRUE POSITIVE</div></div>
+      </div>
+      <div class="glass card rv" id="cmExplain"></div>
+    </div>
+    <p class="muted rv" style="font-size:.72em;margin-top:.8em">Hover over or tap a cell. Threshold = 0.040 · rows = actual · columns = predicted · from notebook CELL 11.</p>
+  </div>
+</section>
+
+<section data-p="9" data-cells="11" class="scene" data-orig="18" data-title="Seen vs. Unseen Attack Families" data-mode="attack">
   <div class="wrap split" style="align-items:start">
     <div>
-      <div class="kicker rv">19 · Key Contribution</div>
+      <div class="kicker rv">22 · Key Contribution</div>
       <h2 class="rv">Seen vs <span class="r">unseen</span> attack families</h2>
       <div class="gauges">
         <div class="glass gauge rv"><svg viewBox="0 0 200 200"><circle class="ring-bg" cx="100" cy="100" r="80"/><circle class="ring" id="gSeen" cx="100" cy="100" r="80" stroke="#22c55e"/><text class="gv" x="100" y="108" text-anchor="middle">90.19%</text></svg>
@@ -830,15 +846,21 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 20 GENERALIZATION ===== -->
-<section class="scene" data-title="Generalization Analysis" data-mode="neural">
+<section data-p="10" data-cells="12" class="scene" data-orig="102" data-title="Training Curves" data-mode="neural">
+<div class="wrap"><div class="kicker rv">23 · Cell 12 · Curves</div><h2 class="rv">ANN_256_128: training vs validation</h2>
+<div class="grid g2"><div class="glass card rv"><h3>Accuracy</h3><div id="c12acc"></div></div><div class="glass card rv"><h3>Loss</h3><div id="c12loss"></div></div></div>
+<div class="ckey"><span><i style="background:var(--cyan)"></i>Train</span><span><i style="background:var(--purple)"></i>Validation</span><span><i style="background:var(--amber)"></i>Best epoch 4</span></div>
+<ul class="clean rv" style="margin-top:.8em"><li>Training accuracy keeps rising to 99.8%, while validation stays around 90%.</li><li>Validation loss is lowest at epoch 4 (0.485); training stopped at epoch 11 and restored epoch 4.</li><li>Training loss falls while validation loss does not: a sign of overfitting and attack-family shift.</li></ul>
+</div></section>
+
+<section data-p="11" data-cells="13" class="scene" data-orig="19" data-title="Generalization Analysis" data-mode="neural">
   <div class="wrap split" style="align-items:start">
     <div class="glass card rv">
       <h3>Selected model across the three splits <span class="muted mono" style="font-size:.6em">threshold 0.040</span></h3>
       <div class="chart" id="chSplits"></div>
     </div>
     <div>
-      <div class="kicker rv">20 · Generalization</div>
+      <div class="kicker rv">24 · Generalization</div>
       <h2 class="rv">Where performance drops, and why</h2>
       <div class="grid g3" style="gap:.6em">
         <div class="glass stat rv"><div class="num a" style="font-size:1.8em">6.02</div><div class="lbl">pp gap: train → val accuracy</div></div>
@@ -855,10 +877,16 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 21 WORKFLOW ===== -->
-<section class="scene" data-title="Complete Project Workflow" data-mode="calm">
+<section data-p="12" data-cells="15" class="scene" data-orig="103" data-title="Final Experiment Summary" data-mode="calm">
+<div class="wrap"><div class="kicker rv">25 · Cell 15 · Summary</div><h2 class="rv">What the last cell prints</h2>
+<div class="glass card rv"><table class="data"><tr><th>Split</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Train</td><td>99.10%</td><td>98.34%</td><td>99.89%</td><td>99.11%</td></tr><tr><td>Validation</td><td>93.08%</td><td>93.70%</td><td>78.99%</td><td>85.72%</td></tr><tr class="hl"><td>Official Test</td><td>84.78%</td><td>92.72%</td><td>79.50%</td><td>85.60%</td></tr></table></div>
+<ul class="clean rv" style="margin-top:1em"><li>Selected model: <b>ANN_256_128</b>.</li><li>Best epoch: <b>4</b>. Threshold chosen on validation: <b>0.040</b>.</li><li>The cell ends with a reminder to report the measured results and not assume improvement.</li></ul>
+</div></section>
+
+<section data-p="12" data-cells="15" class="scene" data-orig="20" data-title="Complete Project Workflow" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">21 · End-to-End</div>
+    <div class="kicker rv">26 · End-to-End</div>
     <h2 class="rv">Complete project workflow</h2>
     <div class="wf rv" id="wf">
       <div class="glass w"><span class="i">01</span>NSL-KDD dataset</div>
@@ -876,30 +904,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 22 TECHNOLOGIES ===== -->
-<section class="scene" data-title="Technologies and Libraries" data-mode="neural">
+<section data-p="12" data-cells="15" class="scene" data-orig="22" data-title="Limitations and Future Improvements" data-mode="calm">
   <div class="wrap">
-    <div class="kicker rv">22 · Stack</div>
-    <h2 class="rv">Technologies actually used</h2>
-    <div class="grid g3" style="grid-template-columns:repeat(5,minmax(0,1fr))" id="techGrid">
-      <div class="glass tech rv"><div class="logo c">Python</div><p>Programming language for the whole pipeline</p></div>
-      <div class="glass tech rv"><div class="logo a">Google Colab</div><p>Cloud notebook runtime (CPU run: no GPU detected)</p></div>
-      <div class="glass tech rv"><div class="logo a">TensorFlow 2.21</div><p>Deep-learning engine and seeding</p></div>
-      <div class="glass tech rv"><div class="logo r">Keras</div><p>Sequential model, layers, callbacks, L2</p></div>
-      <div class="glass tech rv"><div class="logo c">NumPy</div><p>Arrays, log1p, masks, concatenation</p></div>
-      <div class="glass tech rv"><div class="logo p">Pandas</div><p>Loading the TXT files and DataFrame operations</p></div>
-      <div class="glass tech rv"><div class="logo a">scikit-learn</div><p>GroupShuffleSplit, scaler, encoder, metrics</p></div>
-      <div class="glass tech rv"><div class="logo c">Matplotlib</div><p>Training and validation curves</p></div>
-      <div class="glass tech rv"><div class="logo p">Seaborn</div><p>Confusion-matrix heatmap</p></div>
-      <div class="glass tech rv"><div class="logo g">Jupyter</div><p>.ipynb notebook format</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 23 LIMITATIONS ===== -->
-<section class="scene" data-title="Limitations and Future Improvements" data-mode="calm">
-  <div class="wrap">
-    <div class="kicker rv">23 · Honest Assessment</div>
+    <div class="kicker rv">27 · Honest Assessment</div>
     <h2 class="rv">Limitations & future work</h2>
     <div class="grid g2">
       <div class="glass card rv" style="border-color:rgba(245,158,11,.45)"><div style="display:flex;justify-content:space-between"><h3 class="a">Current limitations</h3><span class="chip amber">exists today</span></div>
@@ -926,10 +933,9 @@ train_df[<span class="s">"binary_label"</span>] = (
   </div>
 </section>
 
-<!-- ===== 24 CONCLUSION ===== -->
-<section class="scene" data-title="Conclusion" data-mode="calm">
+<section data-p="12" data-cells="15" class="scene" data-orig="23" data-title="Conclusion" data-mode="calm">
   <div class="wrap hero final">
-    <div class="kicker rv" style="justify-content:center">24 · Conclusion</div>
+    <div class="kicker rv" style="justify-content:center">28 · Conclusion</div>
     <h1 class="rv">Building Smarter Defenses Through <span class="grad">Artificial Intelligence</span></h1>
     <div class="grid g4" style="margin-top:1.4em;text-align:left">
       <div class="glass card rv"><h3 class="c">Demonstrated</h3><p>A regularized ANN classifies NSL-KDD traffic with 84.78% accuracy and 85.60% F1 on the official test set.</p></div>
@@ -1068,8 +1074,10 @@ function go(i,fromHash){
   document.getElementById("sceneTitle").textContent=`${pad(cur+1)} · ${s.dataset.title}`;
   document.getElementById("progress").style.width=((cur+1)/N*100)+"%";
   if(!fromHash) history.replaceState(null,"","#"+(cur+1));
-  enter(s,cur);
+  showWho(s);
+  enter(s,+s.dataset.orig);
 }
+function showWho(s){const p=s.dataset.p, el=document.querySelector(`[data-cfg="m${p}"]`); document.getElementById("who").textContent=`Presenter ${p}: ${el.textContent.trim()||"Member "+p} | Cell ${s.dataset.cells}`;}
 const next=()=>go(cur+1), prev=()=>go(cur-1);
 document.getElementById("btnNext").onclick=next;
 document.getElementById("btnPrev").onclick=prev;
@@ -1256,14 +1264,19 @@ const CMX={
 const cmEx=document.getElementById("cmExplain");
 function cmShow(k){const [t,c,d]=CMX[k]; cmEx.innerHTML=`<h3 class="${c}">${t}</h3><p style="color:#c5d5ee">${d}</p>`; document.querySelectorAll(".cm .cell").forEach(x=>x.classList.toggle("on",x.dataset.k===k));}
 document.querySelectorAll(".cm .cell").forEach(c=>{c.addEventListener("mouseenter",()=>cmShow(c.dataset.k)); c.addEventListener("click",()=>cmShow(c.dataset.k));});
-hooks[16]=()=>{cmEx.innerHTML=`<h3>Reading the matrix</h3><p style="color:#c5d5ee">Rows are what the traffic <b>actually</b> was; columns are what the model <b>predicted</b>. The diagonal (TN, TP) holds the correct decisions: 19,112 of 22,544 = <b>84.78% accuracy</b>.</p>`; let order=["tn","fp","fn","tp"],k=0; clearInterval(hooks._cm); hooks._cm=setInterval(()=>{if(cur!==16){clearInterval(hooks._cm);return;} cmShow(order[k++%4]); if(k>=4) clearInterval(hooks._cm);},2600);};
+hooks[16]=()=>{cmEx.innerHTML=`<h3>Reading the matrix</h3><p style="color:#c5d5ee">Rows are what the traffic <b>actually</b> was; columns are what the model <b>predicted</b>. The diagonal (TN, TP) holds the correct decisions: 19,112 of 22,544 = <b>84.78% accuracy</b>.</p>`; let order=["tn","fp","fn","tp"],k=0; clearInterval(hooks._cm); hooks._cm=setInterval(()=>{if(+scenes[cur].dataset.orig!==16){clearInterval(hooks._cm);return;} cmShow(order[k++%4]); if(k>=4) clearInterval(hooks._cm);},2600);};
 
 /* ---------- scene 19: gauges + chips ---------- */
 document.getElementById("unseenChips").innerHTML=UNSEEN.map(([n,c,h])=>`<span class="chip ${h?"purple":"red"}">${n} · ${c.toLocaleString()}</span>`).join("");
 hooks[18]=()=>{const C=2*Math.PI*80; [["gSeen",.901896],["gUnseen",.585905]].forEach(([id,v])=>{const r=document.getElementById(id); r.style.transition="none"; r.style.strokeDasharray=C; r.style.strokeDashoffset=C; r.getBoundingClientRect(); r.style.transition=""; setTimeout(()=>r.style.strokeDashoffset=C*(1-v),400);});};
 
 /* ---------- scene 21: workflow pulse ---------- */
-hooks[20]=()=>{const ws=[...document.querySelectorAll("#wf .w")]; let k=0; clearInterval(hooks._wf); ws.forEach(w=>w.classList.remove("lit")); hooks._wf=setInterval(()=>{if(cur!==20){clearInterval(hooks._wf);return;} ws.forEach(w=>w.classList.remove("lit")); ws[k%ws.length].classList.add("lit"); k++;},700);};
+hooks[20]=()=>{const ws=[...document.querySelectorAll("#wf .w")]; let k=0; clearInterval(hooks._wf); ws.forEach(w=>w.classList.remove("lit")); hooks._wf=setInterval(()=>{if(+scenes[cur].dataset.orig!==20){clearInterval(hooks._wf);return;} ws.forEach(w=>w.classList.remove("lit")); ws[k%ws.length].classList.add("lit"); k++;},700);};
+
+/* ---------- cell 12 curves ---------- */
+hooks[102]=()=>{[["c12acc",0,3],["c12loss",2,5]].forEach(([id,a,b])=>{const h=HIST.ANN_256_128, v=h.flatMap(r=>[r[a],r[b]]), lo=Math.min(...v), hi=Math.max(...v), X=i=>40+i*35, Y=x=>10+150*(hi-x)/(hi-lo);
+  const line=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${h.map((r,i)=>X(i)+","+Y(r[k])).join(" ")}"/>`;
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 400 185" width="100%" fill="#8fa3c2" font-size="10"><text x="0" y="14">${hi.toFixed(2)}</text><text x="0" y="162">${lo.toFixed(2)}</text><line x1="${X(3)}" x2="${X(3)}" y1="10" y2="160" stroke="#f59e0b" stroke-dasharray="5 4"/>${line(a,"#22d3ee")}${line(b,"#a855f7")}${h.map((r,i)=>`<text x="${X(i)}" y="178" text-anchor="middle">${i+1}</text>`).join("")}</svg>`;});};
 
 /* ---------- start ---------- */
 const start=parseInt(location.hash.slice(1),10);
